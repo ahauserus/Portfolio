@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study · Sound It Out, Teaching Reading Before a Child Can Read | Bryan Alang'o</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16130f;--paper:#f6f1e7;--paper-2:#efe7d7;--rule:#d8cdb8;
+    --muted:#6f6657;--accent:#7b3ff2;--accent-2:#1f6f6b;--cream:#fff8f0;
+    --violet:#7b5cff;--violet-deep:#5a3fd6;--teal:#19c2b0;--warm:#ff9d5c;--sun:#ffc83a;--berry:#ff5d8f;--leaf:#3fbf6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 12% 8%, rgba(123,63,242,.05), transparent 40%),radial-gradient(circle at 88% 92%, rgba(31,111,107,.05), transparent 45%);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .top{border-bottom:2px solid var(--ink);margin-top:34px;padding-bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+  .top .back{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  .top .back:hover{color:var(--accent);border-color:var(--accent)}
+  .top .mast{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+  header.cs{padding:64px 0 28px;border-bottom:1px solid var(--rule)}
+  .kicker{font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:24px}
+  h1.title{font-family:'Fraunces',serif;font-weight:560;font-size:clamp(2.5rem,5.6vw,4.7rem);line-height:1.02;letter-spacing:-.01em;max-width:18ch}
+  h1.title em{font-style:italic;color:var(--accent-2)}
+  .standfirst{font-size:clamp(1.05rem,1.6vw,1.32rem);color:#3b352c;max-width:62ch;margin-top:26px;line-height:1.55}
+  .meta{display:flex;flex-wrap:wrap;gap:38px;margin-top:40px;padding-top:26px;border-top:1px solid var(--rule)}
+  .meta div{min-width:110px}
+  .meta dt{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .meta dd{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:500}
+  .honesty{margin:30px 0 0;font-size:.82rem;color:var(--muted);font-style:italic;border-left:3px solid var(--accent);padding:6px 0 6px 16px;max-width:66ch}
+
+  section{padding:62px 0;border-bottom:1px solid var(--rule)}
+  .secnum{font-family:'Fraunces',serif;font-style:italic;font-size:1rem;color:var(--accent);margin-bottom:8px}
+  h2{font-family:'Fraunces',serif;font-weight:540;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.01em;max-width:22ch}
+  h2 + p{margin-top:20px}
+  section p{font-size:1.06rem;color:#37312a;max-width:64ch;margin-bottom:16px}
+  section p b{font-weight:700;color:var(--ink)}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:8px}
+  @media(max-width:720px){.twocol{grid-template-columns:1fr;gap:24px}}
+
+  .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:36px;background:var(--rule);border:1px solid var(--rule)}
+  @media(max-width:620px){.principles{grid-template-columns:1fr}}
+  .principles .p{background:var(--paper);padding:26px 24px}
+  .principles .p .n{font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:.9rem;margin-bottom:8px}
+  .principles .p h3{font-family:'Fraunces',serif;font-weight:560;font-size:1.18rem;margin-bottom:8px}
+  .principles .p p{font-size:.95rem;color:var(--muted);margin:0;max-width:none}
+
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:38px}
+  @media(max-width:980px){.flow{grid-template-columns:repeat(2,1fr);gap:34px 22px}}
+  @media(max-width:520px){.flow{grid-template-columns:1fr;gap:42px}}
+  .pcap{font-size:.83rem;color:var(--muted);margin-top:14px;line-height:1.45;max-width:250px}
+  .pcap b{color:var(--ink);font-weight:700;font-family:'Fraunces',serif;font-style:normal;display:block;margin-bottom:2px}
+
+  .phone{position:relative;width:100%;max-width:252px;margin:0 auto;aspect-ratio:9/19.3;background:#0c0c0e;border-radius:33px;padding:8px;box-shadow:0 0 0 2px #2b2b30,0 24px 46px -22px rgba(22,19,15,.55)}
+  .scr{position:absolute;inset:8px;border-radius:26px;overflow:hidden;background:var(--cream);font-family:'Baloo 2',sans-serif}
+  .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:19px;background:#0c0c0e;border-radius:0 0 13px 13px;z-index:9}
+  .tbar{position:absolute;top:0;left:0;right:0;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font-size:.58rem;font-weight:800;color:#5b4a86;z-index:8}
+  .app{position:absolute;inset:0;display:flex;flex-direction:column;padding:36px 16px 14px}
+
+  .spk{display:inline-flex;align-items:center;gap:7px;background:#efeaff;border:2px solid #ded3ff;border-radius:999px;padding:6px 12px 6px 7px;font-family:'Baloo 2';font-weight:500;color:var(--violet-deep);font-size:.76rem}
+  .spk .ic{width:24px;height:24px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-size:.8rem}
+  .wave{display:flex;gap:2px;align-items:center;height:13px}
+  .wave i{width:2.6px;background:var(--violet);border-radius:2px;animation:eq 1.1s ease-in-out infinite}
+  .wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.08s}.wave i:nth-child(5){animation-delay:.22s}
+  @keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+
+  .hello{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .ava{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--berry),var(--violet));display:grid;place-items:center;font-size:1.45rem;box-shadow:0 8px 14px -7px rgba(123,92,255,.7)}
+  .hello .nm{font-family:'Baloo 2';font-weight:500;font-size:1.2rem;color:var(--ink);line-height:1}
+
+  /* S1 sound card */
+  .soundcard{margin:auto 0;border-radius:26px;padding:22px 18px;text-align:center;color:#fff;background:radial-gradient(120% 120% at 75% 12%,var(--violet),var(--violet-deep));box-shadow:0 18px 30px -16px rgba(90,63,214,.85)}
+  .soundcard .lbl{font-family:'Baloo 2';font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+  .soundcard .letters{font-family:'Fraunces',serif;font-weight:600;font-size:4.6rem;line-height:1;margin:2px 0 6px}
+  .soundcard .ex{font-size:2.4rem}
+  .listen{margin-top:12px;background:#fff;color:var(--violet-deep);border-radius:999px;padding:12px;font-family:'Baloo 2';font-weight:500;font-size:1.05rem;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 14px -6px rgba(0,0,0,.3)}
+  .listen .pt{width:26px;height:26px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-size:.8rem}
+  .trail{display:flex;gap:6px;justify-content:center;margin-top:14px}
+  .trail i{width:9px;height:9px;border-radius:50%;background:#e0d6f7}.trail i.f{background:var(--sun)}
+
+  /* S2 find */
+  .prompt{display:flex;justify-content:center;margin-bottom:10px}
+  .pickgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+  .pick{background:#fff;border:3px solid #efe7d7;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 6px;min-height:92px;box-shadow:0 8px 16px -12px rgba(123,92,255,.4)}
+  .pick .big{font-size:2.4rem}
+  .pick.right{border-color:var(--teal);box-shadow:0 0 0 3px rgba(25,194,176,.22)}
+  .pick.right .tick{position:absolute}
+
+  /* S3 blend */
+  .word-pic{text-align:center;font-size:3rem;margin:6px 0 10px}
+  .tiles{display:flex;gap:10px;justify-content:center;margin-top:6px}
+  .tile{width:62px;height:72px;border-radius:16px;background:#fff;border:3px solid #e7dcff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:2.2rem;color:var(--violet-deep);box-shadow:0 8px 14px -9px rgba(123,92,255,.5)}
+  .tile.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+  .blend{margin-top:auto;background:var(--teal);color:#fff;border-radius:16px;padding:13px;font-family:'Baloo 2';font-weight:500;font-size:1.05rem;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 20px -10px rgba(25,194,176,.8)}
+
+  /* S4 reward */
+  .s4{background:radial-gradient(120% 90% at 50% 0%,#fff3e0,#ffe6cf 60%,#ffdce6 100%)}
+  .s4 .app{justify-content:center;text-align:center;gap:12px}
+  .s4 .face{font-size:3.6rem}
+  .s4 h4{font-family:'Baloo 2';font-weight:500;color:#c0388f;font-size:1.5rem;line-height:1.05}
+  .s4 .word{font-family:'Fraunces',serif;font-weight:600;font-size:2rem;color:var(--violet-deep)}
+  .s4 .stars{display:flex;justify-content:center;gap:8px;font-size:1.9rem}
+  .s4 .stars .off{opacity:.3}
+  .s4 .next{margin-top:8px;background:var(--berry);color:#fff;border-radius:999px;padding:12px 22px;font-family:'Baloo 2';font-weight:500;font-size:1.02rem;display:inline-flex;align-items:center;gap:8px;box-shadow:0 12px 20px -10px rgba(255,93,143,.85)}
+
+  .decide{background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;padding:24px 26px;margin-top:38px}
+  .decide .t{font-family:'Fraunces',serif;font-weight:560;font-size:1.2rem;margin-bottom:6px}
+  .decide p{margin:0;font-size:1rem;color:#4a4338;max-width:none}
+  .pull{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25;color:var(--ink);max-width:26ch;margin:8px auto;text-align:center}
+
+  footer{padding:54px 0 80px;text-align:center}
+  footer .sig{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem}
+  footer .nav2{margin-top:20px;display:flex;gap:24px;justify-content:center;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+  footer a{color:var(--accent-2);text-decoration:none}footer a:hover{color:var(--accent)}
+  ::selection{background:var(--accent);color:var(--cream)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="back" href="index.html">&larr; Back to portfolio</a>
+    <span class="mast">Bryan Alang'o &middot; Case Study</span>
+  </div>
+
+  <header class="cs">
+    <div class="kicker">Mobile Concept &middot; Early Literacy</div>
+    <h1 class="title">Sound It Out: teaching reading <em>before a child can read.</em></h1>
+    <p class="standfirst">A touch-first phonics app for four to six year olds who do not read yet, by definition. The whole point is to get them there. The voice carries every instruction, pictures anchor every sound, and a child blends their first word with their ears and a single tap, long before they could follow a written one.</p>
+
+    <dl class="meta">
+      <div><dt>Type</dt><dd>Design concept</dd></div>
+      <div><dt>Role</dt><dd>Product &amp; LX Design</dd></div>
+      <div><dt>Users</dt><dd>Pre-readers, 4 to 6</dd></div>
+      <div><dt>Surface</dt><dd>Touch-first mobile</dd></div>
+      <div><dt>Focus</dt><dd>Audio, phonics, load</dd></div>
+    </dl>
+
+    <p class="honesty">A note on honesty: this is an original design concept, not a shipped product. It demonstrates how I approach the hardest no-text problem in early learning, teaching a child to read when they cannot yet read a single instruction. The pedagogy is real, drawn from my work teaching young learners.</p>
+  </header>
+
+  <section>
+    <div class="secnum">01</div>
+    <h2>The instruction the child cannot read.</h2>
+    <div class="twocol">
+      <div>
+        <p>Early reading apps carry a quiet contradiction. They are built to teach reading, yet they ask the child to read to use them. Tap "Start," read the prompt, follow the written hint. For a four year old who has not cracked the code yet, the instructions are the same wall as the lesson.</p>
+        <p>There is a second, deeper trap. Many apps teach letter <b>names</b>, "ay, bee, see." But a name does not unlock a word. The letter c is named "see," yet in <i>cat</i> it says <b>/k/</b>. A child taught names has to unlearn them to actually read.</p>
+      </div>
+      <div>
+        <p>So the design problem had two parts. First, <b>remove every reading requirement from an app whose job is to teach reading.</b> The voice has to do the teaching, the child responds by ear and by tap.</p>
+        <p>Second, <b>teach the sound, never the name.</b> Everything the app says, and everything it rewards, has to be the sound the letter actually makes in words. Get that wrong and you have taught the child a fact they must later forget.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="secnum">02</div>
+    <h2>Four principles, before a single screen.</h2>
+    <p>Phonics-first means the way reading is actually acquired sets the constraints, and the interface obeys. These come from teaching young children, not from a style guide.</p>
+    <div class="principles">
+      <div class="p"><div class="n">i.</div><h3>Sound first, never the name</h3><p>The app voices /sss/, not "ess." Every prompt and reward uses the sound the letter makes in real words, so nothing has to be unlearned later.</p></div>
+      <div class="p"><div class="n">ii.</div><h3>Hear it, then one tap</h3><p>Every task is spoken. The child answers with a single tap on a picture or a letter. No reading to receive the instruction, no typing to answer it.</p></div>
+      <div class="p"><div class="n">iii.</div><h3>A picture anchors every sound</h3><p>Each sound rides on a familiar image. Sound, picture, letter arrive together so meaning is never abstract for a pre-reader.</p></div>
+      <div class="p"><div class="n">iv.</div><h3>Blend early, win early</h3><p>The child blends a real word in the first session. Reading a whole word fast, by ear, is the hook that makes a four year old want the next one.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="secnum">03</div>
+    <h2>The flow, four screens.</h2>
+    <p>One learning loop: meet a sound, find it, blend it into a word, and be celebrated. Each principle shows up as a concrete decision on the screen.</p>
+
+    <div class="flow">
+
+      <!-- S1 -->
+      <div>
+        <div class="phone"><div class="notch"></div>
+          <div class="scr">
+            <div class="tbar"><span>9:41</span><span>&#128266; &#9856;</span></div>
+            <div class="app">
+              <div class="hello">
+                <div class="ava">&#129420;</div><div class="nm">Hi Imani</div>
+                <div class="spk" style="margin-left:auto"><span class="ic">&#9658;</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+              </div>
+              <div class="soundcard">
+                <div class="lbl">Today's sound</div>
+                <div class="letters">S s</div>
+                <div class="ex">&#9728;&#65039;</div>
+                <div class="listen"><span class="pt">&#9658;</span> Listen</div>
+              </div>
+              <div class="trail"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="pcap"><b>Meet the sound</b>The card teaches /sss/ paired with a picture of the sun, not the name "ess." Tapping Listen plays the sound. A non-reader knows exactly what to do because the voice tells them.</div>
+      </div>
+
+      <!-- S2 -->
+      <div>
+        <div class="phone"><div class="notch"></div>
+          <div class="scr">
+            <div class="tbar"><span>9:41</span><span>&#128266; &#9856;</span></div>
+            <div class="app">
+              <div class="prompt"><div class="spk"><span class="ic">&#128266;</span> Tap what starts with /sss/ <span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div></div>
+              <div class="pickgrid">
+                <div class="pick right"><span class="big">&#9728;&#65039;</span></div>
+                <div class="pick"><span class="big">&#128054;</span></div>
+                <div class="pick"><span class="big">&#127822;</span></div>
+                <div class="pick"><span class="big">&#128031;</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pcap"><b>Find the sound</b>The voice says the sound, the child taps the picture that starts with it. Sun is right and grows a teal ring. Big picture targets, no words to read, one tap to answer.</div>
+      </div>
+
+      <!-- S3 -->
+      <div>
+        <div class="phone"><div class="notch"></div>
+          <div class="scr">
+            <div class="tbar"><span>9:41</span><span>&#128266; &#9856;</span></div>
+            <div class="app">
+              <div class="prompt"><div class="spk"><span class="ic">&#128266;</span> Tap each, then blend <span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div></div>
+              <div class="word-pic">&#128008;</div>
+              <div class="tiles">
+                <div class="tile on">c</div>
+                <div class="tile">a</div>
+                <div class="tile">t</div>
+              </div>
+              <div class="blend">&#128075; Blend it</div>
+            </div>
+          </div>
+        </div>
+        <div class="pcap"><b>Blend a word</b>Tap c, a, t to hear each sound, then Blend it runs them together into "cat" with the picture. Tap-to-hear, never drag. The first whole word, read by ear.</div>
+      </div>
+
+      <!-- S4 -->
+      <div>
+        <div class="phone"><div class="notch"></div>
+          <div class="scr s4">
+            <div class="tbar"><span>9:41</span><span>&#128266; &#9856;</span></div>
+            <div class="app">
+              <div class="face">&#129321;&#128008;</div>
+              <h4>You read a word!</h4>
+              <div class="word">cat</div>
+              <div class="stars"><span>&#11088;</span><span>&#11088;</span><span class="off">&#11088;</span></div>
+              <div class="spk" style="margin:0 auto"><span class="ic">&#128266;</span> "/k/ /a/ /t/, cat!" <span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="next">Next sound &#9658;</div>
+            </div>
+          </div>
+        </div>
+        <div class="pcap"><b>Celebrate the read</b>Praise replays the blend in sounds, "/k/ /a/ /t/, cat," reinforcing the method while it rewards. Two stars now, one to chase. The win is reading, not a score.</div>
+      </div>
+
+    </div>
+
+    <div class="decide">
+      <div class="t">The decision that matters most here</div>
+      <p>Sound, never name. The app says /sss/ and /k/, not "ess" and "see." It looks like a tiny copy choice, but it is the whole pedagogy. Letter names do not decode words, sounds do, and a child taught names has to unlearn them before they can read. Every audio cue, every correct answer, every celebration is built on the sound. That single rule is what separates a phonics app that works from one that quietly teaches the wrong thing.</p>
+    </div>
+  </section>
+
+  <section style="text-align:center">
+    <p class="pull">"An app that teaches reading must not require it first."</p>
+  </section>
+
+  <section style="border-bottom:none">
+    <div class="secnum">04</div>
+    <h2>Why this matters for an early-learner product.</h2>
+    <div class="twocol">
+      <div>
+        <p>This is the no-text problem at its purest. The user cannot read by definition, so audio is not an accessibility extra, it is the entire interface. Get comprehension and cognitive load right and a four year old reads a word in one sitting. Get them wrong and you teach a habit that has to be undone.</p>
+      </div>
+      <div>
+        <p>It pairs with the numeracy concept to cover both halves of an early-learner product, reading and numeracy, with the same touch-first, audio-led, tap-not-drag spine. Happy to talk through the phonics sequence, the wrong-answer handling, or how this would be tested with children who cannot fill in a survey.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="sig">Bryan Alang'o</div>
+    <div class="nav2"><a href="index.html">Portfolio</a><a href="mailto:mr.alangobryan@gmail.com">Contact</a></div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study 01 — Scratch to Python, A K-12 Coding Progression | Bryan Alang'o</title>
+<meta name="description" content="How we designed a K-12 coding progression that carries learners from block-based thinking in Scratch through Thunkable mobile apps and into Python. A case study by Bryan Alang'o.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4ede0;
+    --paper-deep: #ebe1cd;
+    --paper-deeper: #e0d4bb;
+    --ink: #1c1a17;
+    --ink-soft: #3a3530;
+    --ink-faint: #7a7067;
+    --accent: #c44d2e;
+    --accent-deep: #9e3a1e;
+    --sage: #5a6b4e;
+    --rule: rgba(28, 26, 23, 0.18);
+    --display: 'Fraunces', 'Times New Roman', serif;
+    --body: 'Newsreader', Georgia, serif;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: 
+      radial-gradient(circle at 15% 20%, rgba(196, 77, 46, 0.03) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(90, 107, 78, 0.03) 0%, transparent 45%);
+    mix-blend-mode: multiply;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.10 0 0 0 0 0.09 0 0 0 0.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    position: relative;
+    z-index: 3;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    padding: 32px 0 20px;
+    border-bottom: 1px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .masthead-left, .masthead-right {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .masthead-right a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .masthead-right a:hover { color: var(--accent); }
+
+  /* ============ CASE HEADER ============ */
+  .case-header {
+    padding: 60px 0 80px;
+  }
+
+  .case-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .case-label::before, .case-label::after {
+    content: '';
+    height: 1px;
+    background: var(--accent);
+    flex: 1;
+    max-width: 60px;
+  }
+
+  .case-title {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(44px, 8vw, 104px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0 0 32px;
+    text-align: center;
+    font-variation-settings: 'SOFT' 30, 'opsz' 144;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .case-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .case-deck {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(20px, 2.3vw, 28px);
+    line-height: 1.45;
+    color: var(--ink-soft);
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 60px;
+    font-variation-settings: 'SOFT' 60;
+  }
+
+  /* ============ BYLINE ============ */
+  .byline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 80px;
+  }
+
+  .byline-item {
+    background: var(--paper);
+    padding: 24px 20px;
+  }
+
+  .byline-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+
+  .byline-value {
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    font-variation-settings: 'SOFT' 40;
+  }
+
+  /* ============ ABSTRACT ============ */
+  .abstract {
+    max-width: 820px;
+    margin: 0 auto 100px;
+    position: relative;
+    padding: 56px 0;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .abstract-kicker {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--paper);
+    padding: 4px 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .abstract p {
+    font-family: var(--display);
+    font-size: 21px;
+    line-height: 1.55;
+    margin: 0;
+    font-variation-settings: 'SOFT' 30, 'opsz' 72;
+    font-weight: 400;
+  }
+
+  .abstract p + p { margin-top: 20px; }
+
+  .abstract p:first-of-type::first-letter {
+    font-weight: 300;
+    font-size: 72px;
+    float: left;
+    line-height: 0.9;
+    margin: 4px 10px 0 0;
+    color: var(--accent);
+    font-variation-settings: 'SOFT' 100, 'opsz' 144;
+  }
+
+  /* ============ CHAPTER ============ */
+  .chapter {
+    padding: 80px 0;
+  }
+
+  .chapter-header {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+    align-items: baseline;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .chapter-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .chapter-num-big {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 64px;
+    line-height: 1;
+    display: block;
+    color: var(--ink);
+    margin-top: 12px;
+    font-variation-settings: 'SOFT' 60, 'opsz' 144;
+  }
+
+  .chapter-title {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+    font-variation-settings: 'SOFT' 50;
+  }
+
+  .chapter-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 300;
+  }
+
+  /* ============ PROSE ============ */
+  .prose-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 48px;
+  }
+
+  .prose-margin {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.8;
+    color: var(--ink-faint);
+  }
+
+  .prose-margin strong {
+    display: block;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .prose-margin > div + div { margin-top: 24px; }
+
+  .prose-body {
+    max-width: 720px;
+  }
+
+  .prose-body p {
+    font-size: 19px;
+    line-height: 1.65;
+    margin: 0 0 22px;
+  }
+
+  .prose-body h3 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 26px;
+    margin: 48px 0 16px;
+    font-variation-settings: 'SOFT' 40;
+  }
+
+  .prose-body h3 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .prose-body ul {
+    padding-left: 24px;
+    margin: 0 0 22px;
+  }
+
+  .prose-body ul li {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .prose-body strong {
+    font-weight: 600;
+  }
+
+  /* ============ CALLOUT ============ */
+  .callout {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    padding: 32px 36px;
+    margin: 32px 0;
+    position: relative;
+  }
+
+  .callout-label {
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    background: var(--paper);
+    padding: 2px 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .callout p {
+    margin: 0;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    font-variation-settings: 'SOFT' 40;
+  }
+
+  /* ============ PROGRESSION DIAGRAM ============ */
+  .progression {
+    background: var(--paper-deep);
+    border: 1px solid var(--ink);
+    padding: 48px 40px;
+    margin: 40px 0 60px;
+    position: relative;
+  }
+
+  .progression-label {
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    background: var(--paper-deep);
+    padding: 2px 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .progression-title {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 28px;
+    margin: 0 0 8px;
+    font-variation-settings: 'SOFT' 50;
+  }
+
+  .progression-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 40px;
+  }
+
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .stages::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 12px);
+    z-index: 0;
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+    padding: 0 12px;
+    text-align: center;
+  }
+
+  .stage-dot {
+    width: 64px;
+    height: 64px;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--accent);
+    font-variation-settings: 'SOFT' 50;
+  }
+
+  .stage-grades {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .stage-tool {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 22px;
+    margin-bottom: 8px;
+    font-variation-settings: 'SOFT' 40;
+  }
+
+  .stage-desc {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  /* ============ SPECIMEN (sample lesson) ============ */
+  .specimen {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 48px;
+    margin: 60px 0;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .specimen-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .specimen h4 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 32px;
+    margin: 0 0 8px;
+    color: var(--paper);
+    font-variation-settings: 'SOFT' 40;
+  }
+
+  .specimen-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(244, 237, 224, 0.5);
+    margin-bottom: 40px;
+  }
+
+  .specimen-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+
+  .specimen-col h5 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(244, 237, 224, 0.2);
+  }
+
+  .specimen-block {
+    background: rgba(244, 237, 224, 0.05);
+    border: 1px solid rgba(244, 237, 224, 0.15);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(244, 237, 224, 0.85);
+    border-radius: 2px;
+  }
+
+  .specimen-block .scratch-tone {
+    color: #ffb84d;
+  }
+
+  .specimen-block .py-keyword {
+    color: #ff8961;
+  }
+
+  .specimen-block .py-string {
+    color: #a8d078;
+  }
+
+  .specimen-block .py-comment {
+    color: rgba(244, 237, 224, 0.4);
+    font-style: italic;
+  }
+
+  .specimen-note {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.5;
+    color: rgba(244, 237, 224, 0.7);
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+    margin-top: 24px;
+  }
+
+  /* ============ OUTCOMES ============ */
+  .outcomes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin: 40px 0;
+  }
+
+  .outcome {
+    border: 1px solid var(--ink);
+    padding: 36px 28px;
+    background: var(--paper);
+  }
+
+  .outcome-metric {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-variation-settings: 'SOFT' 80, 'opsz' 144;
+  }
+
+  .outcome-metric .unit {
+    font-size: 36px;
+    color: var(--ink-soft);
+  }
+
+  .outcome-label {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 18px;
+    margin-bottom: 8px;
+    font-variation-settings: 'SOFT' 40;
+  }
+
+  .outcome-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    line-height: 1.6;
+  }
+
+  /* ============ PULL QUOTE ============ */
+  .pullquote {
+    padding: 80px 0;
+    text-align: center;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    margin: 80px 0;
+    position: relative;
+  }
+
+  .pullquote::before {
+    content: '"';
+    font-family: var(--display);
+    font-size: 120px;
+    color: var(--accent);
+    line-height: 1;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-variation-settings: 'SOFT' 100;
+  }
+
+  .pullquote blockquote {
+    font-family: var(--display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(24px, 3.5vw, 38px);
+    line-height: 1.3;
+    margin: 70px auto 20px;
+    max-width: 880px;
+    padding: 0 20px;
+    font-variation-settings: 'SOFT' 50;
+  }
+
+  .pullquote cite {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-style: normal;
+  }
+
+  /* ============ LESSONS ============ */
+  .lessons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin: 32px 0;
+  }
+
+  .lesson {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    padding: 28px 28px 32px;
+  }
+
+  .lesson-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .lesson-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.25;
+    margin: 0 0 12px;
+    font-variation-settings: 'SOFT' 40;
+  }
+
+  .lesson p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ============ NEXT ============ */
+  .next-section {
+    padding: 120px 0 80px;
+    text-align: center;
+    border-top: 1px solid var(--ink);
+  }
+
+  .next-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  .next-section h2 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1;
+    margin: 0 0 40px;
+    font-variation-settings: 'SOFT' 40, 'opsz' 144;
+  }
+
+  .next-section h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .next-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 16px 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid var(--ink);
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .btn-ghost:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ============ COLOPHON ============ */
+  .colophon {
+    padding: 36px 0;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .colophon a { color: var(--ink-faint); text-decoration: none; }
+  .colophon a:hover { color: var(--accent); }
+
+  /* ============ ANIMATIONS ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .case-label, .case-title, .case-deck, .byline, .abstract {
+    animation: fadeUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .case-label { animation-delay: 0.05s; }
+  .case-title { animation-delay: 0.15s; }
+  .case-deck { animation-delay: 0.3s; }
+  .byline { animation-delay: 0.45s; }
+  .abstract { animation-delay: 0.6s; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .container { padding: 0 24px; }
+    .case-header { padding: 40px 0 60px; }
+    .byline { grid-template-columns: repeat(2, 1fr); }
+    .abstract { padding: 40px 0; margin-bottom: 60px; }
+    .abstract p { font-size: 19px; }
+    .chapter { padding: 60px 0; }
+    .chapter-header { grid-template-columns: 1fr; gap: 16px; }
+    .chapter-num-big { font-size: 48px; margin-top: 4px; }
+    .prose-grid { grid-template-columns: 1fr; gap: 24px; }
+    .prose-margin { order: -1; display: flex; flex-wrap: wrap; gap: 24px; }
+    .prose-margin > div { flex: 1; min-width: 140px; margin-top: 0 !important; }
+    .progression { padding: 36px 24px; }
+    .stages { grid-template-columns: 1fr; gap: 40px; }
+    .stages::before { display: none; }
+    .specimen { padding: 36px 24px; }
+    .specimen-grid { grid-template-columns: 1fr; gap: 24px; }
+    .outcomes { grid-template-columns: 1fr; gap: 16px; }
+    .lessons { grid-template-columns: 1fr; }
+    .next-section { padding: 80px 0 60px; }
+  }
+
+  @media (max-width: 480px) {
+    .masthead { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .byline { grid-template-columns: 1fr; }
+    .abstract p { font-size: 18px; }
+    .prose-body p { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead">
+    <div class="masthead-left">Bryan Alang'o · Case Study 01</div>
+    <div class="masthead-right">
+      <a href="index.html">← Back to Portfolio</a>
+    </div>
+  </header>
+
+  <!-- ============ CASE HEADER ============ -->
+  <section class="case-header">
+    <div class="case-label">Case Study № 01 · K-12 Curriculum Design</div>
+    <h1 class="case-title">
+      Scratch to Python, a <em>seven-year</em> progression.
+    </h1>
+    <p class="case-deck">
+      How we designed a coding pathway that carries a nine-year-old building their first animated story all the way to a fifteen-year-old writing their first machine learning classifier, without a cliff in between.
+    </p>
+
+    <!-- Byline -->
+    <div class="byline">
+      <div class="byline-item">
+        <div class="byline-label">Client</div>
+        <div class="byline-value">Teckid Kenya</div>
+      </div>
+      <div class="byline-item">
+        <div class="byline-label">Role</div>
+        <div class="byline-value">Lead Curriculum Designer</div>
+      </div>
+      <div class="byline-item">
+        <div class="byline-label">Duration</div>
+        <div class="byline-value">2022 — Present</div>
+      </div>
+      <div class="byline-item">
+        <div class="byline-label">Scope</div>
+        <div class="byline-value">Grades 3 to 10</div>
+      </div>
+    </div>
+
+    <!-- Abstract -->
+    <div class="abstract">
+      <div class="abstract-kicker">Abstract</div>
+      <p>Most K-12 coding programs do one thing well. They teach block-based coding in primary school, or text-based coding in secondary school, and leave the transition as a problem for another teacher, another year, another school.</p>
+      <p>This case study documents a seven-year progression we designed to close that gap: a deliberate journey from Scratch, through Thunkable mobile apps, into Python, anchored by a pedagogical principle we call <em>bridge moments</em>. The result is a curriculum that scales past its author, delivers consistently across schools, and meets learners at the exact edge of what they already understand.</p>
+    </div>
+
+  </section>
+
+  <!-- ============ CHAPTER 01: CONTEXT ============ -->
+  <section class="chapter">
+    <div class="chapter-header reveal">
+      <div class="chapter-num">
+        Chapter One
+        <span class="chapter-num-big">01</span>
+      </div>
+      <h2 class="chapter-title">The <em>cliff</em> in K-12 computer science.</h2>
+    </div>
+
+    <div class="prose-grid reveal">
+      <aside class="prose-margin">
+        <div>
+          <strong>Setting</strong>
+          Nairobi-based EdTech serving schools across Kenya and the region
+        </div>
+        <div>
+          <strong>Learner population</strong>
+          Grades 3 to 10, predominantly first-generation CS learners
+        </div>
+        <div>
+          <strong>Constraint</strong>
+          Teachers often newer to coding than the curriculum assumes
+        </div>
+      </aside>
+      <div class="prose-body">
+        <p>Every experienced CS teacher knows the pattern. A learner is confident, fast, and joyful in Scratch. They make games, animations, and small choose-your-own-adventure worlds. Then, usually somewhere around Grade 7 or 8, someone opens an editor and asks them to write <code style="font-family: var(--mono); background: var(--paper-deep); padding: 2px 6px; font-size: 15px; border-radius: 2px;">print("hello world")</code>.</p>
+        <p>The learner stalls. Syntax feels arbitrary. Errors feel personal. The joy leaves the room. Within a term, the confident Scratch kid decides they are "not really a coding person."</p>
+        <p>This is not a kid problem. It is a curriculum problem. Block-based and text-based coding are usually taught as if they are two different subjects, because the programs, schools, and teachers delivering them are usually different. The learner pays for that structural gap with their confidence.</p>
+
+        <div class="callout">
+          <div class="callout-label">The Brief</div>
+          <p>Design a K-12 coding progression for Teckid that treats Scratch, mobile development, and Python as one continuous journey, not three separate subjects.</p>
+        </div>
+
+        <h3>What we <em>actually</em> needed to solve</h3>
+        <ul>
+          <li><strong>Continuity.</strong> Concepts learned in Scratch should carry forward, not be abandoned when the tool changes.</li>
+          <li><strong>Scaffolding across age bands.</strong> A ten-year-old and a fifteen-year-old cannot learn the same loop the same way.</li>
+          <li><strong>Teacher transferability.</strong> A new instructor should be able to deliver the curriculum in their second week, not their second year.</li>
+          <li><strong>Cultural fit.</strong> Worked examples that sound like the learners, not translated from a San Francisco textbook.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 02: APPROACH ============ -->
+  <section class="chapter">
+    <div class="chapter-header reveal">
+      <div class="chapter-num">
+        Chapter Two
+        <span class="chapter-num-big">02</span>
+      </div>
+      <h2 class="chapter-title">Bridge moments, the core <em>design principle.</em></h2>
+    </div>
+
+    <div class="prose-grid reveal">
+      <aside class="prose-margin">
+        <div>
+          <strong>Principle</strong>
+          Bridge moments: deliberately engineered lessons where the same concept is expressed in two tools at once.
+        </div>
+        <div>
+          <strong>Inspired by</strong>
+          Vygotsky's zone of proximal development, and Papert's work at MIT on Logo.
+        </div>
+      </aside>
+      <div class="prose-body">
+        <p>The core idea is almost stupidly simple. At every major transition in the progression, we insert a <strong>bridge lesson</strong>. In a bridge lesson, the learner solves the same problem twice, once in the tool they already know, and once in the tool they are learning.</p>
+        <p>They are not starting from zero. They are just changing notation. The mental model they already built with blocks becomes the ladder they use to reach text.</p>
+        <p>This one design move did more for retention than any of the pedagogical content itself. It is the quiet piece of the curriculum, and it is what I am proudest of.</p>
+
+        <h3>Three <em>bridges</em> across the progression</h3>
+        <ul>
+          <li><strong>Bridge 01.</strong> Scratch to Thunkable. A "guess the number" game, built first in Scratch, then ported to a Thunkable mobile app. The blocks look familiar. The target platform does not.</li>
+          <li><strong>Bridge 02.</strong> Thunkable to Python. The same game again, but this time typed out in Python. The logic is already the learner's. Only the syntax is new.</li>
+          <li><strong>Bridge 03.</strong> Python to applied Python. The learner uses a small library (pandas, then scikit-learn) to do something with real data. Variables and loops become tools for reasoning, not exercises.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Progression diagram -->
+    <div class="progression reveal">
+      <div class="progression-label">Progression Overview</div>
+      <div class="progression-title">The seven-year journey.</div>
+      <div class="progression-sub">Grades 3 to 10 · Three stages · Two bridges</div>
+
+      <div class="stages">
+        <div class="stage">
+          <div class="stage-dot">I</div>
+          <div class="stage-grades">Grades 3 — 5</div>
+          <div class="stage-tool">Scratch</div>
+          <div class="stage-desc">Block-based programming. Sequences, loops, conditionals, events. Story projects and small games.</div>
+        </div>
+        <div class="stage">
+          <div class="stage-dot">II</div>
+          <div class="stage-grades">Grades 6 — 7</div>
+          <div class="stage-tool">Thunkable</div>
+          <div class="stage-desc">Still blocks, but on mobile. UI design, sensors, networked apps. The idea of an "audience" enters.</div>
+        </div>
+        <div class="stage">
+          <div class="stage-dot">III</div>
+          <div class="stage-grades">Grades 8 — 10</div>
+          <div class="stage-tool">Python</div>
+          <div class="stage-desc">Text-based programming. Data structures, functions, modules. Intro to data analysis and AI/ML literacy.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPECIMEN ============ -->
+  <section class="chapter">
+    <div class="chapter-header reveal">
+      <div class="chapter-num">
+        Chapter Three
+        <span class="chapter-num-big">03</span>
+      </div>
+      <h2 class="chapter-title">A <em>specimen</em>, one bridge lesson in full.</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="specimen">
+        <div class="specimen-label">Specimen · Bridge 02 · Thunkable → Python</div>
+        <h4>The "Guess My Number" bridge.</h4>
+        <div class="specimen-sub">Grade 7 · 45 minutes · Pre-req: learners have built this game in Thunkable</div>
+
+        <div class="specimen-grid">
+          <div class="specimen-col">
+            <h5>What they already built in Thunkable</h5>
+            <div class="specimen-block">
+              <span class="scratch-tone">when Button1 clicked</span><br>
+              &nbsp;&nbsp;set <span class="scratch-tone">secret</span> to random(1, 10)<br>
+              &nbsp;&nbsp;set <span class="scratch-tone">tries</span> to 0
+            </div>
+            <div class="specimen-block">
+              <span class="scratch-tone">when CheckButton clicked</span><br>
+              &nbsp;&nbsp;change <span class="scratch-tone">tries</span> by 1<br>
+              &nbsp;&nbsp;if <span class="scratch-tone">guess</span> = <span class="scratch-tone">secret</span><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;show "You got it!"<br>
+              &nbsp;&nbsp;else<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;show "Try again"
+            </div>
+          </div>
+
+          <div class="specimen-col">
+            <h5>What they write in Python today</h5>
+            <div class="specimen-block">
+              <span class="py-comment"># the same game, now in text</span><br>
+              <span class="py-keyword">import</span> random<br><br>
+              secret = random.randint(<span class="py-string">1</span>, <span class="py-string">10</span>)<br>
+              tries = <span class="py-string">0</span>
+            </div>
+            <div class="specimen-block">
+              <span class="py-keyword">while</span> <span class="py-keyword">True</span>:<br>
+              &nbsp;&nbsp;guess = <span class="py-keyword">int</span>(<span class="py-keyword">input</span>(<span class="py-string">"Your guess: "</span>))<br>
+              &nbsp;&nbsp;tries += <span class="py-string">1</span><br>
+              &nbsp;&nbsp;<span class="py-keyword">if</span> guess == secret:<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="py-keyword">print</span>(<span class="py-string">"You got it!"</span>)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="py-keyword">break</span><br>
+              &nbsp;&nbsp;<span class="py-keyword">else</span>:<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="py-keyword">print</span>(<span class="py-string">"Try again"</span>)
+            </div>
+          </div>
+        </div>
+
+        <p class="specimen-note">
+          The instructor never says "here is Python." They say "watch, we already know how to do this, we are just going to write it a different way." The unfamiliar stops being scary. Errors become interesting instead of humiliating.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PULL QUOTE ============ -->
+  <section class="pullquote reveal">
+    <blockquote>
+      The first time I saw a Grade 8 learner debug her own code and actually smile about it, I understood the bridge was doing what we hoped.
+    </blockquote>
+    <cite>Field note, Term 2, 2023</cite>
+  </section>
+
+  <!-- ============ CHAPTER 04: OUTCOMES ============ -->
+  <section class="chapter">
+    <div class="chapter-header reveal">
+      <div class="chapter-num">
+        Chapter Four
+        <span class="chapter-num-big">04</span>
+      </div>
+      <h2 class="chapter-title">Outcomes, <em>honestly reported.</em></h2>
+    </div>
+
+    <div class="prose-grid reveal">
+      <aside class="prose-margin">
+        <div>
+          <strong>Measurement</strong>
+          Retention, completion, formative assessment scores, and instructor feedback across cohorts
+        </div>
+        <div>
+          <strong>Caveat</strong>
+          Numbers are from internal program data. A formal external study is in scoping.
+        </div>
+      </aside>
+      <div class="prose-body">
+        <p>The honest version: we did not run a randomised trial. We ran a program, tracked cohorts, talked to instructors weekly, and iterated. The numbers below are from internal tracking across the first two years of delivery. They are directional, not clinical, and I present them that way.</p>
+      </div>
+    </div>
+
+    <div class="outcomes reveal">
+      <div class="outcome">
+        <div class="outcome-metric">92<span class="unit">%</span></div>
+        <div class="outcome-label">Cohort completion</div>
+        <div class="outcome-note">Across the Grade 6 to 7 bridge, previously a known drop-off point</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-metric">3<span class="unit">×</span></div>
+        <div class="outcome-label">Instructor self-sufficiency</div>
+        <div class="outcome-note">Time from hire to independent lesson delivery, before vs after instructor guides</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-metric">6</div>
+        <div class="outcome-label">Partner schools</div>
+        <div class="outcome-note">Adopting the full progression as of the most recent academic year</div>
+      </div>
+    </div>
+
+    <div class="prose-grid reveal" style="margin-top: 48px;">
+      <aside class="prose-margin"></aside>
+      <div class="prose-body">
+        <p>The metric that moved me most was not in the dashboard. It was a Grade 8 girl in Machakos who told her instructor that Python was "easier than Scratch, actually, because you can just type what you mean." She was wrong in the abstract, but she was describing something real. The progression had done its job. The transition no longer felt like a wall.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 05: LESSONS ============ -->
+  <section class="chapter">
+    <div class="chapter-header reveal">
+      <div class="chapter-num">
+        Chapter Five
+        <span class="chapter-num-big">05</span>
+      </div>
+      <h2 class="chapter-title">What I would do <em>differently.</em></h2>
+    </div>
+
+    <div class="prose-grid reveal">
+      <aside class="prose-margin">
+        <div>
+          <strong>Why include this</strong>
+          Curricula that claim only success are not curricula. They are marketing.
+        </div>
+      </aside>
+      <div class="prose-body">
+        <p>Every design choice leaves scars. Here are the four I would revisit, honestly, if I were starting this progression again tomorrow.</p>
+      </div>
+    </div>
+
+    <div class="lessons reveal">
+      <div class="lesson">
+        <div class="lesson-num">Lesson 01</div>
+        <div class="lesson-title">Build the instructor guides first.</div>
+        <p>I wrote the learner-facing lessons first and the instructor guides second. It should have been the other way around. Teachers deliver the curriculum. Teachers are the bottleneck. Design for them first.</p>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">Lesson 02</div>
+        <div class="lesson-title">Assess earlier, and less formally.</div>
+        <p>Formative assessment was too heavy in the first version. Learners felt graded instead of supported. We now favour quick, low-stakes checks that tell the teacher where to slow down.</p>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">Lesson 03</div>
+        <div class="lesson-title">Commit to the context earlier.</div>
+        <p>The first cohort got worked examples with snow. We are in Nairobi. There is no snow. Localising examples to what learners see on the way to school (matatus, kiosks, phones) should have been day one, not term three.</p>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">Lesson 04</div>
+        <div class="lesson-title">Version everything.</div>
+        <p>Curriculum is software. I learned this the hard way after a well-intentioned edit broke the Grade 7 bridge across three schools. Now every unit lives in Git, with changelogs instructors can read.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEXT ============ -->
+  <section class="next-section">
+    <div class="next-kicker reveal">End of case study</div>
+    <h2 class="reveal">Thanks for <em>reading.</em></h2>
+    <div class="next-actions reveal">
+      <a href="index.html" class="btn btn-ghost">Back to portfolio</a>
+      <a href="mailto:mr.alangobryan@gmail.com" class="btn btn-primary">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- ============ COLOPHON ============ -->
+  <footer class="colophon">
+    <div>© 2026 Bryan Alang'o · Case Study 01</div>
+    <div><a href="index.html">Portfolio index</a></div>
+  </footer>
+
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
